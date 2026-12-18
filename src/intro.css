@@ -1,0 +1,27 @@
+.brand-intro[hidden]{display:none!important}
+.brand-intro{position:fixed;inset:0;z-index:99999;display:none;pointer-events:none;place-items:center;background:#171719;isolation:isolate;overflow:hidden;color:#f4eee4;font-family:monospace}
+.intro-grain{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 45%,#69321a55,transparent 67%),repeating-linear-gradient(0deg,#fff0 0 4px,#ffffff07 4px 5px)}
+.intro-edge{position:absolute;inset:0 auto;width:17px;background:repeating-linear-gradient(0deg,#dde0cf45 0 10px,transparent 10px 26px)}.intro-edge.left{left:13px}.intro-edge.right{right:13px}
+.intro-slate{width:min(520px,77vw);position:relative;transform:rotate(-3deg);filter:drop-shadow(7px 12px 0 #050505)}
+.intro-hinge{position:absolute;left:0;right:0;bottom:100%;height:52px;transform:rotate(-24deg);transform-origin:14px 100%;border:3px solid #f4eee4;box-sizing:border-box;z-index:2;background:#111}
+.intro-hinge span,.intro-stripes{display:block;width:100%;height:100%;background:repeating-linear-gradient(136deg,#f4eee4 0 32px,#111 32px 64px)}
+.intro-board{border:3px solid #f4eee4;background:#121214}
+.intro-stripes{height:46px;transform:scaleY(-1);border-bottom:3px solid #f4eee4}
+.intro-board-inner{display:flex;align-items:center;gap:18px;padding:25px 22px 20px}
+.intro-board-inner img{width:27%;max-width:112px;height:auto;border:1px solid #ff953c;transform:rotate(-2deg)}
+.intro-board-text{flex:1;min-width:0}.intro-board-text div{font-size:clamp(8px,1.5vw,12px);letter-spacing:.06em;font-weight:700}
+.intro-board-text strong{display:block;font:900 clamp(37px,10vw,94px)/1.05 'Anton','Impact','Arial Black',sans-serif;letter-spacing:-.04em;color:#ff5500;text-shadow:2px 2px #682700;white-space:nowrap;margin-top:6px}
+.intro-slate-bottom{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e3e0d666;margin:0 22px;padding:12px 0;font-weight:bold;font-size:clamp(8px,1.4vw,12px)}
+.intro-rec{position:absolute;right:5%;top:6%;display:flex;align-items:center;gap:8px;color:#ff3737;font-size:16px;font-weight:700;opacity:0}.intro-rec i{width:10px;height:10px;border-radius:50%;background:#ff3737;box-shadow:0 0 13px #ff3737}
+.intro-skip{position:absolute;right:5%;bottom:6%;padding:12px 16px;border:1px solid #f4eee480;background:#181819;color:#f4eee4;font:700 12px monospace;letter-spacing:.08em;cursor:pointer;pointer-events:auto}
+.intro-skip:hover,.intro-skip:focus-visible{outline:2px solid #ff5500;outline-offset:4px}
+.brand-intro.is-playing{display:grid;animation:intro-cut 3.6s ease-in-out forwards}
+.is-playing .intro-slate{animation:intro-slate-in 3.6s ease both}
+.is-playing .intro-hinge{animation:intro-clap 1.25s cubic-bezier(.5,.02,.7,.65) .2s forwards}
+.is-playing .intro-rec{animation:intro-rec .24s 1.36s forwards}
+@keyframes intro-cut{0%,76%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+@keyframes intro-slate-in{0%{opacity:0;transform:translateY(22px) rotate(-5deg) scale(.93)}15%,47%{opacity:1;transform:translateY(0) rotate(-3deg) scale(1)}49%{transform:translateY(3px) rotate(-3deg) scale(1.025)}54%,76%{opacity:1;transform:translateY(0) rotate(-3deg) scale(1)}100%{opacity:0;transform:translateY(-30px) rotate(-3deg) scale(1)}}
+@keyframes intro-clap{0%,43%{transform:rotate(-24deg)}83%{transform:rotate(0)}92%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@keyframes intro-rec{to{opacity:1}}
+@media(max-width:550px){.intro-board-inner{gap:11px;padding:18px 13px}.intro-hinge{height:40px}.intro-stripes{height:35px}.intro-slate-bottom{margin:0 13px;font-size:8px}.intro-edge{width:10px}.intro-edge.left{left:5px}.intro-edge.right{right:5px}.intro-rec{font-size:13px}.intro-skip{font-size:11px;padding:10px 12px}}
+html[data-motion="reduced"] .brand-intro.is-playing{animation:intro-cut 1.25s step-end forwards;animation-duration:1.25s!important}html[data-motion="reduced"] .is-playing .intro-slate,html[data-motion="reduced"] .is-playing .intro-hinge,html[data-motion="reduced"] .is-playing .intro-rec{animation:none}html[data-motion="reduced"] .intro-hinge{transform:rotate(0)}html[data-motion="reduced"] .intro-rec{opacity:1}

@@ -1,0 +1,52 @@
+MALANDRAGEM PRODUÇÕES — PROJETO LOCAL
+====================================
+Exportação da versão 5 do site (18/12/2026).
+
+TESTAR SEM INSTALAR NADA
+1. Extraia o ZIP inteiro em uma pasta.
+2. Abra ABRIR-SITE-OFFLINE.html no Firefox ou Chrome.
+   Esta versão contém HTML, CSS, JavaScript, fontes e imagens incorporados.
+   O modo offline é uma cópia para teste; não é o código-fonte editável.
+3. Se o navegador estiver configurado para reduzir movimentos, clique em
+   ATIVAR ANIMAÇÕES no canto superior da apresentação. Clique no botão REC
+   para reproduzir a claquete.
+
+TESTAR A MESMA COMPILAÇÃO DO SITE PUBLICADO
+- Com Python 3 instalado, abra o terminal na pasta Malandragem-Projeto e rode:
+      py -3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+  Depois acesse http://127.0.0.1:8080/
+- Com Node.js instalado, execute INICIAR-SITE.bat (também aceita Python).
+  A versão dist/ já foi compilada e não depende de npm para ser servida.
+
+EDITAR O SITE
+- Instale o Node.js LTS (https://nodejs.org/).
+- Abra a pasta Malandragem-Projeto no VS Code.
+- No terminal, rode:
+      npm ci
+      npm run dev
+- Abra a URL que o Vite mostrar, normalmente http://localhost:5173/.
+- Para gerar uma nova versão de produção:
+      npm run build
+  O resultado ficará na pasta dist/. O arquivo offline é uma cópia
+  separada da versão atual e não se atualiza automaticamente após edições.
+
+ARQUIVOS IMPORTANTES
+index.html              Estrutura HTML, metadados e markup da claquete
+src/main.jsx            Componentes React e interações
+src/styles.css          CSS principal, responsividade e direção de arte
+src/intro.css           Animações da claquete
+src/intro.js            Controle de abertura, fechamento e replay
+src/motionPreference.js Preferência de animações e acessibilidade
+src/content.js          Textos, créditos, projetos, redes sociais e contatos
+public/assets/          Logo, fotografias e materiais de projetos
+dist/                   Build pronto para um servidor estático
+
+PENDÊNCIAS DE CONTEÚDO
+- Luana ainda usa uma imagem conceitual; substituir por frame oficial.
+- Inserir vídeos oficiais, contatos reais e fotografias individuais da equipe.
+- Os botões de contato não possuem destinatários oficiais cadastrados.
+- A animação do ratinho atravessando a tela ainda não foi implementada.
+
+Observação: o modo offline permite comparar o funcionamento no Firefox
+sem o domínio do site e sem depender de cache ou carregamento externo.
+As redes sociais e os links de contato naturalmente precisam de internet.
